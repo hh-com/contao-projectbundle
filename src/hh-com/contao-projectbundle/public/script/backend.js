@@ -54,19 +54,6 @@ function initGridSelector() {
 
     /**
      * Content Element List View - Grid Layout
-     *
-     * Two cases, detected via el.closest('.cte_preview') === directParent:
-     *
-     * TRUE  → helper is a direct child of cte_preview (own CE helper)
-     *         → outer layout: add .row to parent ul, add grid classes to li
-     *
-     * FALSE → helper is nested inside a group container within cte_preview
-     *         (content-element-group, handorgel__content__inner, or any future type)
-     *         → inner layout: add .row to the group container, add grid classes
-     *           to the content div (previousElementSibling)
-     *
-     * Generic: no group class names are hardcoded. Any container that renders
-     * child CEs will work automatically.
      */
     const helpers = document.querySelectorAll('.begridhelper');
 
@@ -101,7 +88,7 @@ function initGridSelector() {
                 }
             }
         } else {
-            // Nested group container: make it a flex row and size the content child
+            
             directParent.classList.add('contentList', 'row');
             if (col) {
                 const target = el.previousElementSibling;
