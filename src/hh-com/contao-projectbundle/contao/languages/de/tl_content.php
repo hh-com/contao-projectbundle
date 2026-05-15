@@ -4,7 +4,7 @@
 $GLOBALS['TL_LANG']['tl_content']['grid_legend'] = "Grid Layout";
 $GLOBALS['TL_LANG']['tl_form_field']['grid_legend'] = "Grid Layout";
 $GLOBALS['TL_LANG']['tl_content']['offset_legend'] = "Offset - Abstände Links und Rechts";
-$GLOBALS['TL_LANG']['tl_content']['grid_information'] = "Wählen Sie hier die Spaltenbreite für die verschiedenen Bildschirmgrößen aus. Der Wert wird in das Feld Grid Auswahl eingetragen. Schalten Sie dieses Feld auch für Redakteure frei!";
+$GLOBALS['TL_LANG']['tl_content']['grid_information'] = "Wählen Sie hier die Spaltenbreite für die verschiedenen Bildschirmgrößen aus. Der Wert wird in das Feld Grid Auswahl eingetragen. Automatisch - hier wird die verbleibende Breite eingenommen. Keine Wert - es wird keine CSS Klasse hinzugefügt.";
 $GLOBALS['TL_LANG']['tl_content']['offset_left_information'] = "Wählen Sie hier den Abstand links für die verschiedenen Bildschirmgrößen aus.";
 $GLOBALS['TL_LANG']['tl_content']['offset_right_information'] = "Wählen Sie hier den Abstand rechts für die verschiedenen Bildschirmgrößen aus.";
 
@@ -12,17 +12,17 @@ $GLOBALS['TL_LANG']['tl_content']['offset_right_information'] = "Wählen Sie hie
 $GLOBALS['TL_LANG']['add_grid'] = ["Grid aktivieren", "Fügt diesem Element ein Grid-Container hinzu."];
 $GLOBALS['TL_LANG']['grid_css'] = ["Grid Auswahl", "Auswahl des Grid Selectors wird automatisch übernommen. Nicht alle Werte werden im Frontend angezeigt."];
 $GLOBALS['TL_LANG']['grid_content_align'] = ["Ausrichtung des Inhalts", "Dieses Option kann nicht auf alle Element angewendet werden."];
-$GLOBALS['TL_LANG']['grid_element_align'] = ["Elemente ausrichten", "Ausrichtung der Elemente innerhalb des Wrappers. Alternativ können Sie auch Offset verwenden."];
 $GLOBALS['TL_LANG']['grid_marginless'] = ["Außenabstand deaktivieren", "Deaktivieren sie alle Außenabstand."];
 $GLOBALS['TL_LANG']['grid_paddingless'] = ["Innenabstand deaktivieren", "Deaktivieren sie alle Innenabstand."];
 $GLOBALS['TL_LANG']['grid_backgroundcolor'] = ["Hintergrundfarbe", "Wählen Sie hier die Hintergrundfarbe für das Element aus."];
 
 
-$GLOBALS['TL_LANG']['grid_element_align_option'] = [
+$GLOBALS['TL_LANG']['grid_content_align_option'] = [
     'left' => 'Links',
     'center' => 'Zentrieren',
     'right' => 'Rechts',
 ];
+
 $GLOBALS['TL_LANG']['grid_fullwidth'] = ["100% Bildschirmbreite", "Dieses Element auf 100% des Bildschirms strecken. Achtung: Das Element sollte dabei 12/12 von der Breite des Bildschirms einnehmen."];
 $GLOBALS['TL_LANG']['grid_fullwidth_reference'] = [
     'fullwidthpadding' => 'Inhalt 100% - mit Seitenabstand',
@@ -90,6 +90,6 @@ $GLOBALS['TL_LANG']['grid'] = [
         'col-10-lg' => '10/12',
         'col-11-lg' => '11/12',
         'col-12-lg' => '12/12 Volle Breite',
-        'none' => 'Keine Wert'
+        'none' => 'Keine Wert (Ohne CSS Klasse)'
     ]
 ];

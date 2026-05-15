@@ -11,13 +11,13 @@
     ],
     "require": {
         "contao/conflicts": "*@dev",
-        "contao/manager-bundle": "5.6.*",
-        "contao/calendar-bundle": "5.6.*",
-        "contao/comments-bundle": "5.6.*",
-        "contao/faq-bundle": "5.6.*",
-        "contao/listing-bundle": "5.6.*",
-        "contao/news-bundle": "5.6.*",
-        "contao/newsletter-bundle": "5.6.*",
+        "contao/manager-bundle": "5.7.*",
+        "contao/calendar-bundle": "5.7.*",
+        "contao/comments-bundle": "5.7.*",
+        "contao/faq-bundle": "5.7.*",
+        "contao/listing-bundle": "5.7.*",
+        "contao/news-bundle": "5.7.*",
+        "contao/newsletter-bundle": "5.7.*",
 		"hh-com/contao-projectbundle": "@dev"
     },
     "extra": {
@@ -31,5 +31,12 @@
         "post-update-cmd": [
             "@php vendor/bin/contao-setup"
         ]
+    },
+    "config": {
+        "allow-plugins": {
+            "contao-components/installer": true,
+            "php-http/discovery": true,
+            "contao/manager-plugin": true
+        }
     }
 }

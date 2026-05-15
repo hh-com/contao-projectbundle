@@ -9,14 +9,6 @@
         }
     }
 }
-.fullwidth.addMarginless {
-    > .row {
-        .element {
-            --grid-gutter: 1rem;
-        }
-    }
-}
-
 .container,
 #container #main .inside {
     max-width: var(--grid-maxWidth);
@@ -26,12 +18,13 @@
 }
 .container-fluid {
     width: 100%;
-    max-width: 100%;
+    max-width: 100%; 
 }
 
-.row,  
+.row,
 .mod_article,
 .content-element-group,
+.handorgel__content__inner,
 form > .formbody
 {
     display: flex;
@@ -40,6 +33,10 @@ form > .formbody
     margin-left: calc(var(--grid-gutter) / -2);
     margin-right: calc(var(--grid-gutter) / -2);
     flex-wrap: wrap;
+}
+
+.element {
+    display: flow-root;  
 }
 
 .widget,
@@ -629,21 +626,4 @@ form > .formbody
 }
 .bottomspace1-5x {
     margin-bottom: 4.5rem;
-}
-.addMarginless {
-    margin-top: 0;
-    margin-bottom: 0;
-    > .row {
-       
-        margin-bottom: 0;
-    }
-}
-.fullwidth.addMarginless {
-    > .row {
-        margin-left: calc(var(--grid-gutter) / -1);
-        margin-right: calc(var(--grid-gutter) / -1);
-        .element {
-          
-        }
-    }
 }

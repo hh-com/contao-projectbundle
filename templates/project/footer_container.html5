@@ -1,0 +1,33 @@
+<!-- indexer::stop -->
+<div class="container">
+	<div class="row">
+		<div class="col-12 col-5-md">
+			<div class="headline">Service</div>
+			{{insert_module::7}}
+		</div>
+		<div class="col-12 col-4-md">
+			<div class="headline">About</div>
+			{{insert_module::9}}
+		</div>
+		<div class="col-12 col-3-md">
+			
+			<div class="content">
+				<img src="/files/demo/logo.png" alt="Logo" title="Logo" width="123" height="40"><br>
+				Company ABC<br>
+				Demostreet 876<br>
+				7654 Democity<br>
+				<a href="{{email_url::demo@companyabc.net|urlattr}}" title="E-Mail Adress">{{email_url::demo@companyabc.net}}</a>
+			</div>
+		</div>
+	</div>
+	<div class="row bottom">
+		<div class="col-12 col-5-md">
+			@ Company {{date::Y}}
+		</div>
+		<div class="col-12 col-7-md">
+			{{insert_module::6}}
+		</div>
+		
+	</div>
+</div>
+<!-- indexer::continue -->

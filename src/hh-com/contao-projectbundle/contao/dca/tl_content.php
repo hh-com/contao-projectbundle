@@ -1,23 +1,10 @@
 <?php
 
-Contao\Files::getInstance()->rrdir('var/cache/dev/contao', true);
-Contao\Files::getInstance()->rrdir('var/cache/prod/contao', true);
+use Contao\Backend;
+use Contao\System;
+use Contao\Input;
 
-#$GLOBALS['TL_DCA']['tl_content']['config']['onload_callback'][] = array('tl_content_extnd', 'addRemoveGridCallback');
 $GLOBALS['TL_DCA']['tl_content']['config']['onsubmit_callback'][] = array('tl_content_extnd', 'addRemoveGridCallback');
-
-
-
-    // Wrapper
-    $GLOBALS['TL_DCA']['tl_content']['palettes']['grid_row_start'] = '
-        type;
-        {grid_legend},grid_css_selector,grid_css;
-        {offset_legend},gridOffsetLeft,gridOffsetRight;
-        grid_element_align,grid_fullwidth,grid_backgroundcolor;
-        grid_paddingless,grid_marginless,grid_bottomspace;
-        {template_legend:hide},customTpl;{protected_legend:hide},protected;{invisible_legend:hide},invisible,start,stop
-    ';
-    $GLOBALS['TL_DCA']['tl_content']['palettes']['grid_row_end'] = 'type;{invisible_legend:hide},invisible';
 
     $GLOBALS['TL_DCA']['tl_content']['palettes']['__selector__'][] = 'add_grid';
 
@@ -29,7 +16,7 @@ $GLOBALS['TL_DCA']['tl_content']['config']['onsubmit_callback'][] = array('tl_co
         grid_paddingless,grid_marginless
     ';
 
-if (Contao\Input::get('do') == 'article' || Contao\Input::get('do') == 'news') {
+if (Input::get('do') == 'article' || Input::get('do') == 'news') {
     
     $dontShowGridSelectorIn = $GLOBALS['dontCreateGrid'];
     array_push($dontShowGridSelectorIn, '__selector__');
@@ -40,8 +27,8 @@ if (Contao\Input::get('do') == 'article' || Contao\Input::get('do') == 'news') {
             continue;
 
         $GLOBALS['TL_DCA']['tl_content']['palettes'][$key] = str_replace(
-            'type',
-            'type;grid_content_align;',
+            'title;',
+            'title;grid_content_align;',
             $GLOBALS['TL_DCA']['tl_content']['palettes'][$key]
         );
 
@@ -85,16 +72,6 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['add_grid'] = [
     'sql'                     => array('type' => 'boolean', 'default' => true)
 ];
 
-// Allign content in grid element
-$GLOBALS['TL_DCA']['tl_content']['fields']['grid_element_align'] = [
-    'label'                   => &$GLOBALS['TL_LANG']['grid_element_align'],       
-    'exclude'                 => true,
-    'inputType'               => 'select',
-    'options'                 => ['left', 'center' ,'right'],
-    'reference'              => &$GLOBALS['TL_LANG']['grid_element_align_option'],
-    'eval'                    => ['tl_class'=>'w25','includeBlankOption'=>true],
-    'sql'                     => "varchar(16) NOT NULL default 'left'"
-]; 
 
 $GLOBALS['TL_DCA']['tl_content']['fields']['grid_fullwidth'] = [
     'label'                   => &$GLOBALS['TL_LANG']['grid_fullwidth'],       
@@ -104,7 +81,7 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['grid_fullwidth'] = [
     'reference'               => &$GLOBALS['TL_LANG']['grid_fullwidth_reference'],
     'eval'                    => ['tl_class'=>'w25','includeBlankOption'=>true],
     'sql'                     => "varchar(32) NOT NULL default ''"
-]; 
+];  
 $GLOBALS['TL_DCA']['tl_content']['fields']['grid_backgroundcolor'] = [
     'label'                   => &$GLOBALS['TL_LANG']['grid_backgroundcolor'],       
     'exclude'                 => true,
@@ -142,7 +119,7 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['grid_content_align'] = [
     'exclude'                 => true,
     'inputType'               => 'select',
     'options'                 => ['left', 'center' ,'right'],
-    'reference'              => &$GLOBALS['TL_LANG']['grid_content_align'],
+    'reference'              => &$GLOBALS['TL_LANG']['grid_content_align_option'],
     'eval'                    => ['tl_class'=>'w30','includeBlankOption'=>false],
     'sql'                     => "varchar(32) NOT NULL default 'left'"
 ]; 
@@ -151,7 +128,7 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['grid_content_align'] = [
 
 
 
-class tl_content_extnd extends Contao\Backend
+class tl_content_extnd extends Backend
 {
 
     public function gridCssSelector($dc, $label)
@@ -264,18 +241,13 @@ class tl_content_extnd extends Contao\Backend
     
     public function addRemoveGridCallback($dc)
     {
-        if ($dc->id) {
-            if ($dc->activeRecord->type) {
-                if ($dc->activeRecord->type == "grid_row_start") {
-                    $objDatabase = Contao\Database::getInstance();
-                    $objDatabase->prepare("UPDATE tl_content SET add_grid = ? WHERE id = ?")->execute(1, $dc->id);
-                } elseif($dc->activeRecord->type) {
-                    if (in_array($dc->activeRecord->type, $GLOBALS['dontCreateGrid'])) {
-                        $objDatabase = Contao\Database::getInstance();
-                        $objDatabase->prepare("UPDATE tl_content SET add_grid = ? WHERE id = ?")->execute(0, $dc->id);
-                    } 
-                }
-            }
+        if (!$dc->id || !$dc->activeRecord->type) {
+            return;
+        }
+
+        if (in_array($dc->activeRecord->type, $GLOBALS['dontCreateGrid'])) {
+            $connection = System::getContainer()->get('database_connection');
+            $connection->update('tl_content', ['add_grid' => 0], ['id' => $dc->id]);
         }
     }
     

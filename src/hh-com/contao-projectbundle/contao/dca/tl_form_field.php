@@ -1,10 +1,11 @@
 <?php
 
-Contao\Files::getInstance()->rrdir('var/cache/dev/contao', true);
-Contao\Files::getInstance()->rrdir('var/cache/prod/contao', true);
+
+use Contao\Backend;
+use Contao\Input;
 
 
-if (Contao\Input::get('do') == 'form') {
+if (Input::get('do') == 'form') {
     $dontShowGridSelectorIn = ['__selector__','unfiltered_html'];
 
     foreach ($GLOBALS['TL_DCA']['tl_form_field']['palettes'] as $key => $value)
@@ -31,7 +32,7 @@ $GLOBALS['TL_DCA']['tl_form_field']['fields']['grid_css'] = [
     'sql'                     => "varchar(32) NOT NULL default 'col-12'"
 ];
 
-class tl_form_field_extnd extends Contao\Backend
+class tl_form_field_extnd extends Backend
 {
     public function gridCssSelector($dc, $label)
     {

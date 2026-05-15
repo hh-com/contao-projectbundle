@@ -26,7 +26,7 @@
         'desktop' => $gridDesktop,
     ];
 
-    $GLOBALS['dontCreateGrid'] = ['grid_row_start', 'grid_row_end', 'sliderStart', 'sliderStop', 'accordionStart', 'accordionStop']; #, 'sliderStart', 'sliderStop'
+    $GLOBALS['dontCreateGrid'] = ['sliderStart', 'sliderStop'];
         
 
 ?>

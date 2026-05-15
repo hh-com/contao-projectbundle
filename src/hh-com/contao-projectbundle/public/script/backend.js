@@ -3,10 +3,10 @@
  */
 function initGridSelector() {
     /**
-     * Grid Selector at each content element
+     * Grid Selector at each content element (edit form)
      */
     let cssField = document.getElementById('ctrl_grid_css');
-    
+
     if (cssField) {
 
         let fields = [
@@ -27,116 +27,107 @@ function initGridSelector() {
 
         for (let i = 0; i < fields.length; i++) {
             fields[i].selector.onchange = function() {
-                updateGridCSS(fields)
+                updateGridCSS(fields);
             };
         }
-
     }
 
-    // CTE Grid Selector Update chosen values
     function updateGridCSS(fields) {
-
-        let string = "";
-        
+        let string = '';
         for (let i = 0; i < fields.length; i++) {
-            string = string + " " + fields[i].selector.options[fields[i].selector.selectedIndex].value;
+            string = string + ' ' + fields[i].selector.options[fields[i].selector.selectedIndex].value;
         }
-
         cssField.value = string.trim();
     }
 
     function onLoadCte(fields) {
-        
-        // iterate over fields
-        let cssClasses = cssField.value.split(" ");
+        let cssClasses = cssField.value.split(' ');
         for (let a = 0; a < fields.length; a++) {
-
-            let selectId = fields[a].id;
             let selectElement = fields[a].selector;
-
             for (let i = 0; i < selectElement.options.length; i++) {
-                if (selectElement.options[i].value == cssClasses[a]) {
+                if (selectElement.options[i].value == cssClasses.find(c => c === selectElement.options[i].value)) {
                     selectElement.options[i].selected = true;
-                    console.log(selectId);
-                    //document.querySelector('#select_'+selectId+'_chzn a span').innerHTML = selectElement.options[i].text;
-                    //document.querySelector('#select_'+selectId+' a span').innerHTML = "dfdfdf";
                 }
-            }
+            } 
         }
-
-        return;
-
     }
 
     /**
-     * Content - Element List View - Grid Layout
+     * Content Element List View - Grid Layout
+     *
+     * Two cases, detected via el.closest('.cte_preview') === directParent:
+     *
+     * TRUE  → helper is a direct child of cte_preview (own CE helper)
+     *         → outer layout: add .row to parent ul, add grid classes to li
+     *
+     * FALSE → helper is nested inside a group container within cte_preview
+     *         (content-element-group, handorgel__content__inner, or any future type)
+     *         → inner layout: add .row to the group container, add grid classes
+     *           to the content div (previousElementSibling)
+     *
+     * Generic: no group class names are hardcoded. Any container that renders
+     * child CEs will work automatically.
      */
-    const elements = document.querySelectorAll('.begridhelper:not(.content-element-group .begridhelper)');
-    
-    if (elements.length > 0) {
+    const helpers = document.querySelectorAll('.begridhelper');
 
-        let conainer = document.querySelector('.tl_listing_container');
-        conainer.classList.add('contentList');
+    if (helpers.length === 0) return;
 
-        let ulConainer = document.querySelector('.tl_listing_container > ul');
-        ulConainer.classList.add('row');
-
-        elements.forEach( el => {
-            let col = el.getAttribute('data-gridstyle');
-
-            if (col) {
-                el.closest('li').className += col.trim();
-            }
-
-            let linebreak = el.getAttribute('data-linebreak');
-            if (linebreak == 'true') {
-                const breaker = document.createElement("li");
-                breaker.classList.add('col-12');
-                breaker.classList.add('linebreak');                
-                el.closest('li').before(breaker);
-            }
-        
-        });
+    let container = document.querySelector('.tl_listing_container');
+    if (container) {
+        container.classList.add('contentList');
     }
 
-    const elementsInGroup = document.querySelectorAll('.content-element-group .begridhelper');
+    helpers.forEach(el => {
+        const col = el.getAttribute('data-gridstyle');
+        const linebreak = el.getAttribute('data-linebreak');
+        const directParent = el.parentElement;
+        const ctePreview = el.closest('.cte_preview');
 
-    if (elementsInGroup.length > 0) {
-
-        let conainer = document.querySelector('.content-element-group');
-        conainer.classList.add('contentList');
-
-        let ulConainer = document.querySelector('.content-element-group > div');
-        ulConainer.classList.add('row');
-
-        elementsInGroup.forEach( el => {
-            let col = el.getAttribute('data-gridstyle');
-
+        if (ctePreview && ctePreview === directParent) {
+            // Own CE helper: apply grid to the outer li so the CE tile is sized correctly
+            const li = ctePreview.closest('li');
+            if (li) {
+                const ul = li.parentElement;
+                if (ul && !ul.classList.contains('row')) {
+                    ul.classList.add('row');
+                }
+                if (col) {
+                    li.className += ' ' + col.trim();
+                }
+                if (linebreak === 'true') {
+                    const breaker = document.createElement('li');
+                    breaker.classList.add('col-12', 'linebreak');
+                    li.before(breaker);
+                }
+            }
+        } else {
+            // Nested group container: make it a flex row and size the content child
+            directParent.classList.add('contentList', 'row');
             if (col) {
-                console.log( el.previousElementSibling );
-                el.previousElementSibling.className += col.trim();
+                const target = el.previousElementSibling;
+                if (target && !target.classList.contains('begridhelper')) {
+                    target.className += ' ' + col.trim();
+                }
             }
-
-            let linebreak = el.getAttribute('data-linebreak');
-            if (linebreak == 'true') {
-                const breaker = document.createElement("div");
-                breaker.classList.add('col-12');
-                breaker.classList.add('linebreak');                
-                el.closest('div').before(breaker);
+            if (linebreak === 'true') {
+                const breaker = document.createElement('div');
+                breaker.classList.add('col-12', 'linebreak');
+                const target = el.previousElementSibling;
+                if (target) {
+                    target.before(breaker);
+                }
             }
-        
-        });
-    }
+        }
+    });
 }
 
-console.log(typeof Turbo);
 // Check if Turbo.js is available
 if (typeof Turbo !== 'undefined') {
-    document.addEventListener("turbo:load", function(event) {
+    document.addEventListener('turbo:load', function(event) {
         initGridSelector();
     });
 } else {
-    document.addEventListener("DOMContentLoaded", function(event) {
+    document.addEventListener('DOMContentLoaded', function(event) {
         initGridSelector();
     });
 }

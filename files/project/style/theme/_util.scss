@@ -1,4 +1,4 @@
-/* Colors */
+/* Colors */ 
 .bg-primary {
     background-color: var(--color-primary) !important;
 }
@@ -162,7 +162,8 @@
 }
 
 .is-marginless {
-    margin: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
 }
 
 .is-pointer {

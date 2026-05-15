@@ -2,10 +2,7 @@
 
 namespace Hhcom\ContaoProjectBundle\EventListener;
 
-use Contao\CoreBundle\ServiceAnnotation\Hook;
-use Contao\ContentElement;
 use Contao\ContentModel;
-use Contao\StringUtil;
 use Contao\System;
 
 
@@ -46,7 +43,7 @@ class GetContentElementListener
         }
 
         // Do not add a container // $contentModel->grid_nocontainer
-        if ($contentModel->add_grid == "") {
+        if ($contentModel->add_grid == false) {
             return $buffer;
         }
 
@@ -149,7 +146,7 @@ class GetContentElementListener
 
         $grid_css  = trim(str_replace($toRemove, '', $grid_css));
 
-        return $grid_css;
+        return $grid_css; 
     }
 }
 ?>

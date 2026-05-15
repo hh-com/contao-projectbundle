@@ -1,7 +1,12 @@
 contao:
     localconfig:
         resultsPerPage: 80
-        
+    
+    backup:
+        ignore_tables: ['tl_crawl_queue', 'tl_log', 'tl_search', 'tl_search_index', 'tl_search_term', 'tl_session', 'tl_version', 'tl_user']
+        keep_max: 5
+        keep_intervals: ['1D', '7D', '14D', '1M']
+
     image:
         sizes:
             _defaults:
