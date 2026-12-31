@@ -1,42 +1,48 @@
 {
-    "type": "project",
-	"repositories": [
+    "name": "hh-com/contao-projectbundle",
+    "type": "contao-bundle",
+    "description": "12-column grid for Contao content elements and form fields, with a matching back end preview",
+    "keywords": ["contao", "grid", "layout", "theme"],
+    "license": "LGPL-3.0-or-later",
+    "authors": [
         {
-            "type": "path",
-            "url": "src/hh-com/contao-projectbundle",
-            "options": {
-                    "symlink": true
-            }
+            "name": "Harald Huber",
+            "homepage": "https://github.com/hh-com"
         }
     ],
+    "support": {
+        "issues": "https://github.com/hh-com/contao-projectbundle/issues",
+        "source": "https://github.com/hh-com/contao-projectbundle"
+    },
     "require": {
-        "contao/conflicts": "*@dev",
-        "contao/manager-bundle": "5.7.*",
-        "contao/calendar-bundle": "5.7.*",
-        "contao/comments-bundle": "5.7.*",
-        "contao/faq-bundle": "5.7.*",
-        "contao/listing-bundle": "5.7.*",
-        "contao/news-bundle": "5.7.*",
-        "contao/newsletter-bundle": "5.7.*",
-		"hh-com/contao-projectbundle": "@dev"
+        "php": "^8.4",
+        "contao/core-bundle": "^6.0"
     },
-    "extra": {
-        "public-dir": "public",
-        "contao-component-dir": "assets"
+    "require-dev": {
+        "contao/manager-plugin": "^2.0",
+        "phpunit/phpunit": "^12.0"
     },
-    "scripts": {
-        "post-install-cmd": [
-            "@php vendor/bin/contao-setup"
-        ],
-        "post-update-cmd": [
-            "@php vendor/bin/contao-setup"
-        ]
+    "conflict": {
+        "contao/manager-plugin": "<2.0 || >=3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Hhcom\\ContaoProjectBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Hhcom\\ContaoProjectBundle\\Tests\\": "tests/"
+        }
     },
     "config": {
         "allow-plugins": {
             "contao-components/installer": true,
-            "php-http/discovery": true,
-            "contao/manager-plugin": true
+            "contao/manager-plugin": true,
+            "php-http/discovery": true
         }
+    },
+    "extra": {
+        "contao-manager-plugin": "Hhcom\\ContaoProjectBundle\\ContaoManager\\Plugin"
     }
 }

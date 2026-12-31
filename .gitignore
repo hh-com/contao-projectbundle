@@ -1,4 +1,6 @@
-.vscode*
-.claude*
-.mcp.json
-CLAUDE.md
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/.phpunit.result.cache
+/.idea/
+/.vscode/

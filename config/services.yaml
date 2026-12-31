@@ -1,0 +1,12 @@
+services:
+    _defaults:
+        autoconfigure: true
+        autowire: true
+        bind:
+            string $projectDir: '%kernel.project_dir%'
+            string $stylePath: '%contao.upload_path%/project/style'
+            bool $debug: '%kernel.debug%'
+
+    Hhcom\ContaoProjectBundle\:
+        resource: ../src/
+        exclude: ../src/{ContaoManager,ContaoProjectBundle.php}
